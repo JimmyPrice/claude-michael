@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Michael — Kinetic Garden Sculptures</title>
+<meta name="description" content="Original kinetic garden sculptures handcrafted in New Zealand. Wind-driven art that brings movement, balance and beauty to any garden.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fafaf8;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 6%;height:64px;display:flex;justify-content:space-between;align-items:center;background:rgba(250,250,248,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.06)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:#1a1a1a;text-decoration:none;letter-spacing:1px}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:#555;text-decoration:none;font-size:13px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:#1a1a1a}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://claudemichael.co.nz/wp-content/uploads/2023/11/IMG_4730-scaled.jpg') center/cover no-repeat;filter:brightness(0.75)}
+.hero-content{position:relative;z-index:2;padding:0 6% 72px;max-width:680px}
+.hero-eyebrow{font-size:12px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:16px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,7vw,88px);font-weight:300;color:#fff;line-height:1;letter-spacing:-1px;margin-bottom:20px}
+.hero h1 em{font-style:italic}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.72);max-width:420px;line-height:1.75;margin-bottom:36px}
+.btn-ghost{display:inline-block;border:1px solid rgba(255,255,255,0.5);color:#fff;padding:13px 28px;font-size:12px;font-weight:400;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.3s}
+.btn-ghost:hover{background:#fff;color:#1a1a1a}
+.hero-scroll{position:absolute;bottom:32px;right:6%;color:rgba(255,255,255,0.45);font-size:11px;letter-spacing:2px;text-transform:uppercase;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.hero-scroll::before{content:'';width:1px;height:40px;background:rgba(255,255,255,0.3)}
+
+/* STATEMENT */
+.statement{padding:96px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto}
+.statement-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:300;color:#1a1a1a;line-height:1.3;margin-bottom:20px}
+.statement-text p{font-size:15px;color:#666;line-height:1.85;margin-bottom:16px}
+.statement-img{aspect-ratio:3/4;overflow:hidden}
+.statement-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s ease}
+.statement-img:hover img{transform:scale(1.03)}
+
+/* SECTION HEADER */
+.sec-header{padding:80px 6% 48px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #e8e8e4}
+.sec-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:300;color:#1a1a1a}
+.sec-header a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;text-decoration:none;transition:color 0.2s}
+.sec-header a:hover{color:#1a1a1a}
+
+/* SCULPTURES GRID */
+.sculptures-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 6% 96px}
+.sculpture-card{position:relative;overflow:hidden;cursor:pointer;background:#f0ede8}
+.sculpture-card .img-wrap{aspect-ratio:3/4;overflow:hidden}
+.sculpture-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s ease}
+.sculpture-card:hover img{transform:scale(1.05)}
+.sculpture-info{padding:20px 0 8px}
+.sculpture-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:#1a1a1a;margin-bottom:4px}
+.sculpture-meta{font-size:12px;color:#888;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.sculpture-price{font-size:15px;color:#1a1a1a;font-weight:500;letter-spacing:0;text-transform:none}
+.sculpture-card a{text-decoration:none}
+
+/* ABOUT STRIP */
+.about-strip{background:#1a1a1a;padding:100px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-strip-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:300;color:#fff;line-height:1.3;margin-bottom:24px}
+.about-strip-text p{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.85;margin-bottom:20px}
+.about-strip-text .btn-outline{display:inline-block;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);padding:13px 28px;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.3s;margin-top:8px}
+.about-strip-text .btn-outline:hover{border-color:#fff;color:#fff}
+.about-strip-img{aspect-ratio:4/5;overflow:hidden}
+.about-strip-img img{width:100%;height:100%;object-fit:cover}
+
+/* ENQUIRE */
+.enquire-section{padding:100px 6%;text-align:center;border-top:1px solid #e8e8e4}
+.enquire-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,56px);font-weight:300;color:#1a1a1a;margin-bottom:16px}
+.enquire-section p{font-size:15px;color:#666;max-width:480px;margin:0 auto 36px;line-height:1.8}
+.btn-dark{display:inline-block;background:#1a1a1a;color:#fff;padding:15px 36px;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:background 0.3s}
+.btn-dark:hover{background:#333}
+
+/* FOOTER */
+footer{background:#111;padding:48px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:#fff;letter-spacing:1px}
+.footer-links{display:flex;gap:32px}
+.footer-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .statement{grid-template-columns:1fr;gap:40px}
+  .sculptures-grid{grid-template-columns:1fr 1fr}
+  .about-strip{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .sculptures-grid{grid-template-columns:1fr}
+  .sec-header{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Claude Michael</a>
+  <ul class="nav-links">
+    <li><a href="#sculptures">Sculptures</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#enquire">Enquire</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Kinetic Garden Sculpture</div>
+    <h1>Fine art<br>powered by<br><em>the wind</em></h1>
+    <p class="hero-sub">Original handcrafted sculptures that bring movement, balance and life to any garden.</p>
+    <a href="#sculptures" class="btn-ghost">View Sculptures</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="statement-text">
+    <h2>Engineering precision<br>meets wind-driven<br>movement</h2>
+    <p>Claude Michael Designs creates original art in kinetic garden sculptures that melts engineering precision with intriguing wind-driven movement. It is a play between balance and flow that dances with considered design.</p>
+    <p>Every piece is hand crafted. Each has its own personality and differences. All are a blend of proportion and movement that will complement your garden.</p>
+  </div>
+  <div class="statement-img">
+    <img src="https://claudemichael.co.nz/wp-content/uploads/2023/05/IMG_4465-1-scaled.jpg" alt="Claude Michael kinetic sculpture">
+  </div>
+</section>
+
+<!-- SCULPTURES -->
+<div id="sculptures">
+  <div class="sec-header">
+    <h2>Sculptures</h2>
+    <a href="#sculptures">All works</a>
+  </div>
+  <div class="sculptures-grid">
+
+    <div class="sculpture-card">
+      <div class="img-wrap">
+        <img src="https://claudemichael.co.nz/wp-content/uploads/2023/05/IMG_4465-1-scaled.jpg" alt="Balance">
+      </div>
+      <div class="sculpture-info">
+        <div class="sculpture-name">Balance</div>
+        <div class="sculpture-meta">
+          <span>Aluminium &amp; stainless steel</span>
+          <span class="sculpture-price">$4,120</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sculpture-card">
+      <div class="img-wrap">
+        <img src="https://claudemichael.co.nz/wp-content/uploads/2023/11/IMG_4730-scaled.jpg" alt="Connect 2">
+      </div>
+      <div class="sculpture-info">
+        <div class="sculpture-name">Connect 2</div>
+        <div class="sculpture-meta">
+          <span>Aluminium &amp; stainless steel</span>
+          <span class="sculpture-price">$4,430</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sculpture-card">
+      <div class="img-wrap">
+        <img src="https://claudemichael.co.nz/wp-content/uploads/2023/05/IMG_4349-scaled.jpg" alt="Crown">
+      </div>
+      <div class="sculpture-info">
+        <div class="sculpture-name">Crown</div>
+        <div class="sculpture-meta">
+          <span>Stainless steel</span>
+          <span class="sculpture-price">$3,950</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sculpture-card">
+      <div class="img-wrap">
+        <img src="https://claudemichael.co.nz/wp-content/uploads/2022/04/20220318_105827.jpg" alt="Harmony">
+      </div>
+      <div class="sculpture-info">
+        <div class="sculpture-name">Harmony</div>
+        <div class="sculpture-meta">
+          <span>Aluminium &amp; wood</span>
+          <span class="sculpture-price">$3,870</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sculpture-card">
+      <div class="img-wrap">
+        <img src="https://claudemichael.co.nz/wp-content/uploads/2022/04/20220126_111205.jpg" alt="Trio">
+      </div>
+      <div class="sculpture-info">
+        <div class="sculpture-name">Trio</div>
+        <div class="sculpture-meta">
+          <span>Aluminium &amp; wood</span>
+          <span class="sculpture-price">$5,320</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sculpture-card">
+      <div class="img-wrap">
+        <img src="https://claudemichael.co.nz/wp-content/uploads/2022/04/20220224_1051080-1.jpg" alt="Flame">
+      </div>
+      <div class="sculpture-info">
+        <div class="sculpture-name">Flame</div>
+        <div class="sculpture-meta">
+          <span>Stainless steel &amp; wood</span>
+          <span class="sculpture-price">$3,940</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-strip" id="about">
+  <div class="about-strip-text">
+    <h2>Art inspired<br>by nature</h2>
+    <p>Claude Michael finds inspiration from nature's beauty, from abstract art and engineering, combining all these elements to work with the softest of breezes to bring movement and interest to any garden or deck setting.</p>
+    <p>New Zealand gardens are a rich playground to site kinetic sculptures whose proportion and structure come together to add interest, movement, colour and focus, that will work with existing themes and complement your surroundings.</p>
+    <p>Installation is included within the Auckland region.</p>
+    <a href="#enquire" class="btn-outline">Commission a piece</a>
+  </div>
+  <div class="about-strip-img">
+    <img src="https://claudemichael.co.nz/wp-content/uploads/2023/11/IMG_4756-scaled.jpg" alt="Claude Michael at work">
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section class="enquire-section" id="enquire">
+  <h2>Interested in a piece?</h2>
+  <p>Each sculpture is handcrafted and unique. Installation is included within the Auckland region. Get in touch to discuss your garden and find the right piece.</p>
+  <a href="https://claudemichael.co.nz/contact/" class="btn-dark">Enquire Now</a>
+</section>
+
+<footer>
+  <div class="footer-logo">Claude Michael</div>
+  <div class="footer-links">
+    <a href="#sculptures">Sculptures</a>
+    <a href="#about">About</a>
+    <a href="#enquire">Contact</a>
+    <a href="https://claudemichael.co.nz/privacy-policy/">Privacy Policy</a>
+  </div>
+  <div class="footer-copy">© 2026 Claude Michael. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
